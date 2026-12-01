@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOTA NEON 2099: Pelarian Zombi Siber (60 Peribahasa)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #070b14;
+      --neon-cyan: #00f5d4;
+      --neon-magenta: #ff2a85;
+      --neon-amber: #ffb703;
+      --neon-green: #39ff14;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Cyberpunk City Skyline + Neon Grid Background */
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 42, 133, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(0, 245, 212, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #050811 0%, #0a1122 55%, #12091c 100%);
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.95));
+      animation: gridDrift 22s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 40px; }
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 3px,
+        rgba(0, 245, 212, 0.025) 4px
+      );
+    }
+
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .cyber-panel {
+      background: linear-gradient(180deg, rgba(13, 21, 38, 0.94) 0%, rgba(8, 13, 25, 0.97) 100%);
+      border: 1.5px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 0 25px rgba(0, 245, 212, 0.08), 0 12px 32px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    .holo-terminal {
+      background: linear-gradient(155deg, rgba(11, 24, 42, 0.96) 0%, rgba(16, 14, 34, 0.98) 100%);
+      border: 2px solid rgba(0, 245, 212, 0.55);
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.14), inset 0 0 24px rgba(0, 245, 212, 0.07);
+    }
+
+    .neon-text-cyan {
+      color: #00f5d4;
+      text-shadow: 0 0 12px rgba(0, 245, 212, 0.55);
+    }
+
+    .neon-text-magenta {
+      color: #ff2a85;
+      text-shadow: 0 0 12px rgba(255, 42, 133, 0.55);
+    }
+
+    /* Zombie & Chase Animations */
+    @keyframes zombieHover {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .zombie-idle {
+      animation: zombieHover 2.2s infinite ease-in-out;
+    }
+
+    @keyframes zombieLunge {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(34px) scale(1.18); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    .animate-lunge { animation: zombieLunge 0.5s ease-out; }
+
+    @keyframes zombieStun {
+      0% { transform: translateX(0); filter: brightness(1); }
+      30% { transform: translateX(-24px) rotate(-8deg); filter: brightness(2.5) hue-rotate(90deg); }
+      100% { transform: translateX(0); filter: brightness(1); }
+    }
+    .animate-stun { animation: zombieStun 0.5s ease-out; }
+
+    @keyframes redAlertFlash {
+      0%, 100% { box-shadow: inset 0 0 0 rgba(255, 42, 133, 0); transform: translateX(0); }
+      25% { box-shadow: inset 0 0 45px rgba(255, 42, 133, 0.65); transform: translateX(-6px); }
+      50% { box-shadow: inset 0 0 30px rgba(255, 42, 133, 0.45); transform: translateX(6px); }
+      75% { box-shadow: inset 0 0 20px rgba(255, 42, 133, 0.25); transform: translateX(-4px); }
+    }
+    .alert-flash { animation: redAlertFlash 0.5s ease-in-out; }
+
+    @keyframes dieSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(360deg) scale(1.25); }
+      100% { transform: rotate(720deg) scale(1); }
+    }
+    .animate-die { animation: dieSpin 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Buttons */
+    .btn-cyan {
+      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 100%);
+      color: #041019;
+      border: 1.5px solid #99f6e4;
+      box-shadow: 0 4px 0 #0284c7, 0 0 18px rgba(0, 245, 212, 0.4);
+      transition: all 0.15s ease;
+    }
+    .btn-cyan:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-cyan:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #0284c7; }
+
+    .btn-magenta {
+      background: linear-gradient(135deg, #ff2a85 0%, #b5179e 100%);
+      color: #ffffff;
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 4px 0 #701a75, 0 0 16px rgba(255, 42, 133, 0.35);
+      transition: all 0.15s ease;
+    }
+    .btn-magenta:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .cyber-option {
+      background: rgba(15, 26, 48, 0.9);
+      color: #f1f5f9;
+      border: 1.5px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 3px 0 rgba(0, 245, 212, 0.2);
+      transition: all 0.15s ease;
+    }
+    .cyber-option:hover:not(:disabled) {
+      background: rgba(0, 245, 212, 0.14);
+      border-color: #00f5d4;
+      transform: translateY(-1px);
+    }
+    .cyber-option.correct-choice {
+      background: rgba(57, 255, 20, 0.2) !important;
+      border-color: #39ff14 !important;
+      color: #dcfce7 !important;
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.35) !important;
+    }
+    .cyber-option.wrong-choice {
+      background: rgba(255, 42, 133, 0.22) !important;
+      border-color: #ff2a85 !important;
+      color: #ffe4e6 !important;
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.35) !important;
+    }
+
+    .node-lit {
+      background: radial-gradient(circle, #39ff14 0%, #15803d 80%);
+      border-color: #bbf7d0;
+      color: #052e16;
+      box-shadow: 0 0 10px #39ff14;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-printable, #certificate-printable * { visibility: visible; }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 6px double #0284c7 !important;
+        box-shadow: none !important;
+      }
+      #certificate-printable * {
+        color: #0f172a !important;
+        text-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Futuristic Dystopian Skyline & Grid -->
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+  <div class="scanlines"></div>
+
+  <!-- Distant Silhouetted Cyberpunk Skyscrapers -->
+  <svg class="fixed bottom-0 inset-x-0 w-full h-36 sm:h-48 -z-10 opacity-35 pointer-events-none" viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,200 L0,110 L60,110 L60,70 L110,70 L110,130 L170,130 L170,40 L230,40 L230,95 L290,95 L290,55 L350,55 L350,140 L420,140 L420,30 L490,30 L490,105 L560,105 L560,60 L640,60 L640,120 L710,120 L710,25 L780,25 L780,90 L850,90 L850,50 L930,50 L930,115 L1010,115 L1010,45 L1090,45 L1090,100 L1150,100 L1150,75 L1200,75 L1200,200 Z" fill="#03060d"/>
+    <rect x="185" y="55" width="8" height="8" fill="#00f5d4" opacity="0.7"/>
+    <rect x="205" y="75" width="8" height="8" fill="#ff2a85" opacity="0.7"/>
+    <rect x="440" y="50" width="10" height="10" fill="#ffb703" opacity="0.7"/>
+    <rect x="730" y="45" width="10" height="10" fill="#00f5d4" opacity="0.8"/>
+    <rect x="750" y="65" width="10" height="10" fill="#ff2a85" opacity="0.6"/>
+    <rect x="1030" y="65" width="10" height="10" fill="#39ff14" opacity="0.7"/>
+  </svg>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-[60] px-4 py-3 rounded-2xl cyber-panel border-cyan-400 text-cyan-200 font-bold text-sm shadow-2xl flex items-center gap-2 max-w-xs">
+    <span id="toast-icon">⚡</span>
+    <span id="toast-msg">Sistem Disegerakkan!</span>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/60 flex items-center justify-center text-xl shadow-lg">
+          ☣️
+        </div>
+        <div>
+          <h1 class="font-cyber text-base sm:text-xl font-black neon-text-cyan tracking-wider leading-tight">
+            KOTA NEON 2099
+          </h1>
+          <p class="text-xs text-pink-400 font-bold tracking-wide">Pelarian Zombi Siber • 60 Peribahasa</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="btn-leaderboard-top" class="px-3 py-2 rounded-xl cyber-panel text-amber-300 hover:text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          🏆 <span class="hidden sm:inline">Papan Pendahulu</span>
+        </button>
+        <button id="btn-sound-toggle" class="px-3 py-2 rounded-xl cyber-panel text-cyan-300 hover:text-white text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer" title="Togol Bunyi">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-map" class="hidden px-3 py-2 rounded-xl cyber-panel text-sky-300 hover:text-sky-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          🗺️ <span class="hidden sm:inline">Peta Kota</span>
+        </button>
+        <button id="btn-glossary" class="hidden px-3 py-2 rounded-xl cyber-panel text-emerald-300 hover:text-emerald-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          📘 <span class="hidden sm:inline">Arkib Peribahasa</span>
+        </button>
+        <button id="btn-logout" class="hidden px-3 py-2 rounded-xl cyber-panel text-rose-300 hover:text-rose-200 text-xs sm:text-sm font-bold cursor-pointer">
+          🚪 <span class="hidden sm:inline">Tukar Ejen</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: LOGIN & AGENT SELECT ==================== -->
+    <section id="screen-login" class="flex-1 flex items-center justify-center py-2">
+      <div class="cyber-panel rounded-3xl p-5 sm:p-8 w-full max-w-2xl relative overflow-hidden">
+        <!-- Cloud / Local Status Badge at Top -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="login-cloud-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-300">
+            💾 Mod Tempatan (Peranti Ini)
+          </span>
+          <span class="px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/40 text-pink-300 text-xs font-cyber font-bold">
+            DARJAH 3 – 6
+          </span>
+        </div>
+
+        <div class="text-center mb-6">
+          <h2 class="font-cyber text-2xl sm:text-4xl font-black text-white mb-2 tracking-wide">
+            MISI PELARIAN <span class="neon-text-magenta">ZOMBI SIBER</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto">
+            Kota Neon 2099 telah diserang wabak siber! Nyahkan kod 60 peribahasa untuk membuka 6 Pintu Keselamatan dan elakkan diri daripada Zombi Siber!
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form-area" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="player-name-input" class="block text-cyan-300 font-bold text-sm mb-1.5">
+                Nama Murid <span class="text-pink-400">*</span>
+              </label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxlength="30"
+                placeholder="Contoh: Aiman, Siti, Dani..."
+                class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border-2 border-cyan-500/40 text-white placeholder-slate-500 font-bold text-base focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+            <div>
+              <label for="player-class-input" class="block text-cyan-300 font-bold text-sm mb-1.5">
+                Kelas (Pilihan)
+              </label>
+              <input
+                id="player-class-input"
+                type="text"
+                maxlength="18"
+                placeholder="Cth: 4 Cekal / 5 Amanah"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border-2 border-cyan-500/40 text-white placeholder-slate-500 font-bold text-base focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+          </div>
+          <p id="login-error" class="hidden text-pink-400 text-xs font-bold">⚠️ Sila masukkan nama murid terlebih dahulu.</p>
+
+          <!-- Cyberpunk Survivor Class Selection -->
+          <div>
+            <p class="text-cyan-300 font-bold text-sm mb-2">Pilih Kelas Pejuang Siber:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="avatar-grid"></div>
+          </div>
+
+          <button id="btn-start-check" class="w-full py-4 rounded-2xl btn-cyan font-cyber font-black text-base sm:text-lg tracking-wider cursor-pointer">
+            ⚡ MULA / SAMBUNG PELARIAN
+          </button>
+
+          <!-- Leaderboard & Teacher Setup Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="btn-login-leaderboard" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
+              🏆 Papan Pendahulu Kelas
+            </button>
+            <button id="btn-teacher-setup" type="button" class="py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition">
+              ⚙️ Tetapan Guru
+            </button>
+          </div>
+
+          <!-- Saved Agents List (Local) -->
+          <div id="saved-players-section" class="hidden pt-4 border-t border-cyan-500/20">
+            <p class="text-cyan-300/90 text-xs sm:text-sm font-bold mb-2">
+              💾 Ejen Tersimpan (Sambung Misi):
+            </p>
+            <div id="saved-players-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MAIN CYBER ESCAPE ARENA ==================== -->
+    <main id="screen-game" class="hidden flex-1 flex flex-col gap-4">
+
+      <!-- Agent & Sector HUD -->
+      <div class="cyber-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="hud-avatar" class="w-11 h-11 rounded-xl bg-cyan-500/15 border-2 border-cyan-400 flex items-center justify-center text-2xl shadow">
+            🛡️
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="hud-name" class="font-extrabold text-white text-sm sm:text-base">Ejen</span>
+              <span id="hud-kelas" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold">5 Amanah</span>
+              <span id="hud-sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold">💾 Mod Tempatan</span>
+            </div>
+            <div class="text-xs text-cyan-300 font-bold" id="hud-sector-title">Zon 1: Lorong Pasar Neon (Darjah 3–4)</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <!-- 3 Tenaga Perisai -->
+          <div class="flex items-center gap-1 bg-slate-950/90 px-3 py-1.5 rounded-xl border border-cyan-500/35" title="Tenaga Perisai Zon Ini">
+            <span class="text-[11px] text-slate-400 font-bold mr-1 hidden sm:inline">Perisai:</span>
+            <div id="hud-shields" class="flex items-center gap-0.5 text-base sm:text-lg">⚡⚡⚡</div>
+          </div>
+
+          <!-- Score -->
+          <div class="flex items-center gap-1.5 bg-slate-950/90 px-3 py-1.5 rounded-xl border border-amber-500/35" title="Jumlah Markah">
+            <span>💎</span>
+            <span id="hud-score" class="font-cyber font-extrabold text-amber-300 text-sm sm:text-base">0</span>
+          </div>
+
+          <!-- Quantum Cyber-Die D20 (Once per sector) -->
+          <button id="btn-d20" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-magenta font-cyber font-bold text-xs shadow-lg cursor-pointer">
+            <span class="text-base">🎲</span>
+            <span id="d20-label">D20 (1x)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Cyber Chase Track -->
+      <div id="arena-box" class="cyber-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span class="text-pink-400 flex items-center gap-1">
+            ☣️ <span id="zombie-name-label">Zombi Pengimbas</span>
+          </span>
+          <span class="font-cyber text-cyan-300" id="question-counter-label">SOALAN 1 / 60</span>
+          <span class="text-emerald-300 flex items-center gap-1">
+            🚪 Pintu (<span id="nodes-count-label">0</span>/10)
+          </span>
+        </div>
+
+        <!-- Chase Track -->
+        <div class="relative h-24 sm:h-28 rounded-xl bg-gradient-to-r from-pink-950/60 via-slate-950/90 to-cyan-950/60 border border-cyan-500/30 flex items-center px-3 sm:px-6 overflow-hidden">
+          <!-- Neon Floor Line -->
+          <div class="absolute inset-x-0 bottom-0 h-4 bg-slate-900 border-t border-cyan-500/40"></div>
+
+          <!-- Cyber-Zombie (Moves closer when shield drops) -->
+          <div id="zombie-container" class="absolute bottom-2.5 transition-all duration-500 ease-out flex flex-col items-center z-10" style="left: 4%;">
+            <div id="zombie-svg-wrap" class="w-16 h-16 sm:w-20 sm:h-20 zombie-idle"></div>
+          </div>
+
+          <!-- Player Avatar (Sprints forward across steps 0..9) -->
+          <div id="player-container" class="absolute bottom-2.5 transition-all duration-500 ease-out flex flex-col items-center z-10" style="left: 44%;">
+            <div class="text-3xl sm:text-4xl drop-shadow-[0_0_10px_rgba(0,245,212,0.8)]" id="arena-player-avatar">🛡️</div>
+            <span class="text-[10px] font-cyber font-extrabold bg-cyan-400 text-slate-950 px-1.5 rounded mt-0.5">EJEN</span>
+          </div>
+
+          <!-- Sector Security Gate -->
+          <div class="absolute right-2.5 sm:right-4 bottom-2.5 flex flex-col items-center z-10">
+            <div class="w-12 h-16 sm:w-14 sm:h-20 rounded-t-xl bg-slate-900 border-2 border-emerald-400/70 flex flex-col items-center justify-center shadow-[0_0_14px_rgba(57,255,20,0.25)]">
+              <span class="text-xl sm:text-2xl" id="gate-lock-icon">🔒</span>
+              <span class="text-[8px] font-cyber text-emerald-300 font-bold mt-0.5">PINTU</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Security Nodes -->
+        <div class="mt-3 flex items-center justify-center gap-1.5 sm:gap-2" id="nodes-bar"></div>
+      </div>
+
+      <!-- Holographic Data Terminal (Question Card) -->
+      <div class="holo-terminal rounded-3xl p-5 sm:p-7 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-type-badge" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 font-cyber text-xs font-bold tracking-wider">
+              TEKA PERIBAHASA
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="q-streak-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-extrabold">
+                🔥 Kombo 2x
+              </span>
+              <span id="q-level-badge" class="px-3 py-1 rounded-full bg-pink-500/15 border border-pink-400/40 text-pink-300 text-xs font-extrabold">
+                Darjah 3 & 4
+              </span>
+            </div>
+          </div>
+
+          <p id="q-prompt-label" class="text-xs sm:text-sm font-bold text-cyan-300/90 uppercase tracking-wider mb-1">
+            [TERMINAL DATA] Pilih peribahasa yang tepat bagi maksud ini:
+          </p>
+          <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-white leading-snug mb-5">
+            Memuatkan data...
+          </h3>
+
+          <!-- 4 Options Grid -->
+          <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
+        </div>
+
+        <!-- Immediate Feedback Banner -->
+        <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 border-2 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p id="feedback-title" class="font-extrabold text-base sm:text-lg"></p>
+              <p id="feedback-meaning" class="text-sm font-semibold"></p>
+            </div>
+            <button id="btn-next-question" class="shrink-0 py-3 px-6 rounded-xl btn-cyan font-cyber font-bold text-xs sm:text-sm tracking-wide cursor-pointer">
+              Teruskan Larian →
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 3: VICTORY & PAS KELUAR KOTA SELAMAT ==================== -->
+    <section id="screen-victory" class="hidden flex-1 flex items-center justify-center py-4">
+      <div class="cyber-panel rounded-3xl p-5 sm:p-8 w-full max-w-3xl text-center space-y-6">
+        <div class="text-5xl sm:text-6xl">🎖️🛡️🌆</div>
+        <div>
+          <h2 class="font-cyber text-2xl sm:text-4xl font-black neon-text-cyan">
+            MISI BERJAYA! KOTA NEON 2099 DITEWASKAN!
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2">
+            Tahniah Ejen! Anda telah menyahkod semua 60 peribahasa Darjah 3–6 dan berjaya melarikan diri daripada Ketua Zombi Omega!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+          <div class="bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-3">
+            <div class="text-xs text-slate-400 font-bold">Ketepatan</div>
+            <div id="vic-accuracy" class="font-cyber text-xl sm:text-2xl font-black text-emerald-400">100%</div>
+          </div>
+          <div class="bg-slate-950/90 border border-amber-500/40 rounded-2xl p-3">
+            <div class="text-xs text-slate-400 font-bold">Jumlah Markah</div>
+            <div id="vic-score" class="font-cyber text-xl sm:text-2xl font-black text-amber-400">0 💎</div>
+          </div>
+          <div class="bg-slate-950/90 border border-cyan-500/40 rounded-2xl p-3">
+            <div class="text-xs text-slate-400 font-bold">Jawapan Betul</div>
+            <div id="vic-correct" class="font-cyber text-xl sm:text-2xl font-black text-cyan-400">60/60</div>
+          </div>
+        </div>
+
+        <!-- Printable Pas Keluar Kota Selamat -->
+        <div id="certificate-printable" class="holo-terminal rounded-2xl p-6 sm:p-8 text-center border-2 border-cyan-400 relative overflow-hidden">
+          <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-cyber text-[11px] font-bold tracking-widest uppercase mb-2">
+            PELEPASAN RASMI KOTA NEON 2099
+          </div>
+          <h3 class="font-cyber text-2xl sm:text-3xl font-black text-white mb-2">
+            PAS KELUAR KOTA SELAMAT
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm font-semibold">Dengan ini disahkan bahawa Ejen Penyelamat</p>
+          <p id="cert-name" class="font-cyber text-2xl sm:text-3xl font-black neon-text-cyan my-2">
+            Nama Murid
+          </p>
+          <p id="cert-rank" class="inline-block px-3 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-bold text-xs sm:text-sm mb-3">
+            Pangkat: Komander Siber Elit
+          </p>
+          <p class="text-slate-200 text-sm max-w-md mx-auto font-medium">
+            telah berjaya menamatkan kesemua <strong>60 Cabaran Peribahasa Darjah 3–6</strong> dan melepasi kesemua 6 Zon Zombi Siber dengan cemerlang!
+          </p>
+          <div class="mt-5 pt-4 border-t border-cyan-500/30 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-cyan-300">
+            <span id="cert-class">Kelas Pejuang: Perisai Siber</span>
+            <span id="cert-stats">Markah: 0 | Ketepatan: 100%</span>
+            <span id="cert-date">Tarikh: -</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-vic-leaderboard" class="py-3 px-6 rounded-xl btn-cyan font-cyber font-bold text-xs sm:text-sm cursor-pointer">
+            🏆 Papan Pendahulu
+          </button>
+          <button id="btn-print-cert" class="py-3 px-6 rounded-xl btn-magenta font-cyber font-bold text-xs sm:text-sm cursor-pointer">
+            🖨️ Cetak Pas Keluar
+          </button>
+          <button id="btn-vic-glossary" class="py-3 px-6 rounded-xl cyber-panel text-emerald-300 font-bold text-xs sm:text-sm cursor-pointer">
+            📘 Arkib Peribahasa
+          </button>
+          <button id="btn-play-again" class="py-3 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold text-xs sm:text-sm cursor-pointer">
+            🔄 Misi Baharu
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Dikejar Zombi Siber (Shields = 0 -> Retry Sector) -->
+  <div id="modal-caught" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 border-2 border-pink-500">
+      <div class="text-5xl">☣️🧟‍♂️⚡</div>
+      <h3 class="font-cyber text-xl sm:text-2xl font-black neon-text-magenta">
+        DIKEJAR ZOMBI SIBER! (PERISAI LUMPUH)
+      </h3>
+      <p class="text-slate-200 text-sm sm:text-base">
+        Tenaga Perisai anda telah kehabisan! Jangan putus asa—pulihkan perisai dan cuba semula <strong>zon ini sahaja</strong> tanpa kehilangan kemajuan zon sebelumnya!
+      </p>
+      <button id="btn-retry-sector" class="w-full py-3.5 rounded-2xl btn-cyan font-cyber font-bold text-sm sm:text-base cursor-pointer">
+        ⚡ Cuba Semula Zon Ini (+3 ⚡)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Sector Cleared -->
+  <div id="modal-sector-clear" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 border-2 border-emerald-400">
+      <div class="text-5xl">🔓⚡</div>
+      <h3 class="font-cyber text-xl sm:text-2xl font-black text-emerald-400" id="sc-title">PINTU KESELAMATAN TERBUKA!</h3>
+      <p class="text-slate-200 text-sm sm:text-base" id="sc-desc"></p>
+      <div class="bg-slate-950/90 rounded-xl p-3 border border-cyan-500/30 text-cyan-300 font-bold text-sm">
+        Bonus Zon: +25 Markah 💎 • Perisai Dipulihkan (⚡⚡⚡) • D20 Sedia!
+      </div>
+      <button id="btn-next-sector" class="w-full py-3.5 rounded-2xl btn-cyan font-cyber font-bold text-sm sm:text-base cursor-pointer">
+        Masuk ke Zon Seterusnya →
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Quantum Cyber-Die D20 Result -->
+  <div id="modal-d20" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 border-2 border-pink-400">
+      <div id="d20-modal-die" class="text-6xl inline-block">🎲</div>
+      <h3 class="font-cyber text-xl sm:text-2xl font-black text-pink-300" id="d20-result-title">PENYAHKOD KUANTUM D20!</h3>
+      <p class="text-slate-200 text-sm sm:text-base font-semibold" id="d20-result-desc"></p>
+      <button id="btn-close-d20" class="w-full py-3 rounded-xl btn-magenta font-cyber font-bold text-sm cursor-pointer">
+        Teruskan ⚡
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 4: Peta Kota (City Sector Map) -->
+  <div id="modal-map" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-cyber text-lg sm:text-2xl font-bold neon-text-cyan">🗺️ PETA KOTA NEON 2099</h3>
+        <button id="btn-close-map" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Arkib Peribahasa (Searchable 60-Peribahasa Glossary) -->
+  <div id="modal-glossary" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-cyber text-lg sm:text-2xl font-bold text-emerald-400">📘 ARKIB PERIBAHASA (60)</h3>
+          <p class="text-xs text-slate-400">Pangkalan data peribahasa Darjah 3–6</p>
+        </div>
+        <button id="btn-close-glossary" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 mb-3">
+        <input id="glossary-search" type="text" placeholder="Cari peribahasa atau maksud..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-400" />
+        <div class="flex gap-1.5" id="glossary-filter-tabs">
+          <button type="button" data-filter="all" class="g-tab px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-bold cursor-pointer">Semua (60)</button>
+          <button type="button" data-filter="Darjah 3 & 4" class="g-tab px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">D3–4 (30)</button>
+          <button type="button" data-filter="Darjah 5 & 6" class="g-tab px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">D5–6 (30)</button>
+        </div>
+      </div>
+      <div id="glossary-list" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Papan Pendahulu (Class Leaderboard) -->
+  <div id="modal-leaderboard" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cyber-panel rounded-3xl p-4 sm:p-7 max-w-3xl w-full max-h-[90vh] flex flex-col border-2 border-cyan-400/70">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-cyber text-lg sm:text-2xl font-black neon-text-cyan flex items-center gap-2">
+            🏆 PAPAN PENDAHULU KELAS
+          </h3>
+          <p id="lb-status-text" class="text-xs font-bold text-slate-300 mt-0.5">
+            Memuatkan data...
+          </p>
+        </div>
+        <button id="btn-close-lb" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Controls: Class Filter & Refresh -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-cyan-500/20">
+        <div class="flex items-center gap-2">
+          <label for="lb-class-filter" class="text-xs font-bold text-cyan-300">Tapis Kelas:</label>
+          <select id="lb-class-filter" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-500/40 text-white text-xs sm:text-sm font-bold focus:outline-none">
+            <option value="ALL">Semua Kelas</option>
+          </select>
+        </div>
+        <button id="btn-refresh-lb" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition">
+          🔄 Muat Semula
+        </button>
+      </div>
+
+      <!-- Leaderboard List -->
+      <div id="lb-container" class="overflow-y-auto flex-1 space-y-2 pr-1">
+        <p class="text-center text-slate-400 py-8 text-sm">Memuatkan Papan Pendahulu...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Tetapan Guru (Teacher Settings Modal) -->
+  <div id="modal-teacher" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cyber-panel rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[90vh] flex flex-col border-2 border-cyan-400/60">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-cyber text-lg sm:text-2xl font-bold neon-text-cyan">⚙️ TETAPAN GURU (GOOGLE SHEETS)</h3>
+          <p class="text-xs text-slate-400">Sambungkan Google Apps Script untuk mengumpul markah merentas semua peranti murid.</p>
+        </div>
+        <button id="btn-close-teacher" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-4 pr-1 flex-1 text-sm">
+        <!-- Connection Status -->
+        <div class="bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-bold text-slate-300">Sumber URL Aktif:</span>
+          <span id="teacher-conn-source" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-800 text-cyan-300">Mod Tempatan</span>
+        </div>
+
+        <!-- Step 1: URL Input -->
+        <div class="bg-slate-950/80 border border-slate-700 rounded-2xl p-4 space-y-3">
+          <label for="gas-url-input" class="block font-bold text-cyan-300 text-xs sm:text-sm">
+            1. Tampal URL Web App Google Apps Script:
+          </label>
+          <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/...../exec" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-xs sm:text-sm font-mono focus:outline-none focus:border-cyan-400" />
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-save-test-gas" class="px-4 py-2 rounded-xl btn-cyan font-bold text-xs sm:text-sm cursor-pointer">💾 Simpan &amp; Uji Sambungan</button>
+            <button id="btn-copy-share-link" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm cursor-pointer">🔗 Salin Pautan Murid (?api=...)</button>
+          </div>
+          <p id="gas-test-result" class="hidden text-xs font-bold mt-1"></p>
+        </div>
+
+        <!-- Step 2: Code.gs Viewer -->
+        <div class="bg-slate-950/80 border border-slate-700 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-cyan-300 text-xs sm:text-sm">2. Kod Google Apps Script (Code.gs):</span>
+            <button id="btn-copy-codegs" class="px-3 py-1.5 rounded-lg btn-magenta font-bold text-xs cursor-pointer">
+              📋 Salin Kod Code.gs
+            </button>
+          </div>
+          <p class="text-xs text-slate-400">
+            Buka Google Sheets baharu → <strong>Extensions &gt; Apps Script</strong> → Tampal kod di bawah → <strong>Deploy &gt; New deployment &gt; Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>). Helaian <code>MarkahZombiSiber</code> akan dicipta secara automatik.
+          </p>
+          <textarea id="codegs-textarea" readonly rows="9" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 font-mono text-[11px] leading-relaxed focus:outline-none"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Confirm Delete Local Profile -->
+  <div id="modal-confirm-delete" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel rounded-3xl p-6 max-w-sm w-full text-center space-y-4 border-2 border-pink-500/70">
+      <div class="text-4xl">🗑️</div>
+      <h3 class="font-cyber text-lg font-bold text-pink-400">Padam Rekod Ejen?</h3>
+      <p id="del-confirm-text" class="text-slate-300 text-sm">Adakah anda pasti mahu memadam rekod tempatan ini?</p>
+      <div class="flex gap-3">
+        <button id="btn-cancel-del" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-bold cursor-pointer">Batal</button>
+        <button id="btn-confirm-del" class="flex-1 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold cursor-pointer">Ya, Padam</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TETAPAN GURU (GITHUB PAGES)
+    // Tampal URL Web App Google Apps Script anda di antara tanda petik di bawah.
+    // Contoh: const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    // =========================================================================
+    const DEFAULT_GAS_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const PLACEHOLDER_GAS_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const STORAGE_KEY_PLAYERS = 'kota_neon_peribahasa_v1';
+    const STORAGE_KEY_GAS_URL = 'kota_neon_gas_url';
+
+    /**
+     * Resolves active Google Apps Script URL with priority:
+     * 1. URL query parameter (?api=...)
+     * 2. localStorage ('kota_neon_gas_url')
+     * 3. DEFAULT_GAS_URL constant at top of script
+     */
+    function resolveGasConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = (params.get('api') || '').trim();
+      if (urlParam.startsWith('https://script.google.com')) {
+        localStorage.setItem(STORAGE_KEY_GAS_URL, urlParam);
+        return { url: urlParam, source: 'param', label: 'Parameter URL (?api=...)' };
+      }
+
+      const saved = (localStorage.getItem(STORAGE_KEY_GAS_URL) || '').trim();
+      if (saved.startsWith('https://script.google.com')) {
+        return { url: saved, source: 'localStorage', label: 'Tetapan Pelayar (localStorage)' };
+      }
+
+      const def = (DEFAULT_GAS_URL || '').trim();
+      if (def !== PLACEHOLDER_GAS_URL && def.startsWith('https://script.google.com')) {
+        return { url: def, source: 'default', label: 'Tetapan GitHub (DEFAULT_GAS_URL)' };
+      }
+
+      return { url: '', source: 'none', label: 'Mod Tempatan (Peranti Ini)' };
+    }
+
+    function getGasUrl() {
+      return resolveGasConfig().url;
+    }
+
+    // Complete ready-to-deploy Google Apps Script (Code.gs) using sheet "MarkahZombiSiber"
+    const CODE_GS_TEMPLATE = `// Google Apps Script (Code.gs) untuk KOTA NEON 2099: Pelarian Zombi Siber
+// Cara guna: Extensions > Apps Script > Tampal kod ini > Deploy > New deployment > Web app
+// Execute as: Me | Who has access: Anyone
+
+const SHEET_NAME = 'MarkahZombiSiber';
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow([
+      'Nama', 'Kelas', 'Avatar', 'Markah', 'SoalanSemasa',
+      'Betul', 'Dijawab', 'Ketepatan', 'KemasKiniTerakhir'
+    ]);
+    sheet.getRange(1, 1, 1, 9).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getSheet();
+  const rows = sheet.getDataRange().getValues();
+  const leaderboard = rows.slice(1).map(r => ({
+    name: String(r[0] || ''),
+    kelas: String(r[1] || ''),
+    avatar: String(r[2] || 'perisai'),
+    score: Number(r[3] || 0),
+    currentIndex: Number(r[4] || 0),
+    correctCount: Number(r[5] || 0),
+    answeredCount: Number(r[6] || 0),
+    accuracy: Number(r[7] || 0),
+    updatedAt: String(r[8] || '')
+  }));
+
+  leaderboard.sort((a, b) => b.score - a.score || b.currentIndex - a.currentIndex);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', leaderboard: leaderboard }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    const p = body.player || body;
+    const name = String(p.name || '').trim();
+    if (!name) throw new Error('Nama murid kosong');
+
+    const normKey = name.toLowerCase().replace(/[^a-z0-9]/g, '_');
+    const sheet = getSheet();
+    const rows = sheet.getDataRange().getValues();
+
+    let rowIndex = -1;
+    for (let i = 1; i < rows.length; i++) {
+      const existingNorm = String(rows[i][0] || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+      if (existingNorm === normKey) {
+        rowIndex = i + 1;
+        break;
+      }
+    }
+
+    const answered = Number(p.answeredCount || 0);
+    const correct = Number(p.correctCount || 0);
+    const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+    const timestamp = new Date().toLocaleString('ms-SG', { timeZone: 'Asia/Singapore' });
+
+    const rowValues = [
+      name,
+      String(p.kelas || ''),
+      String(p.avatar || 'perisai'),
+      Number(p.score || 0),
+      Number(p.currentIndex || 0),
+      correct,
+      answered,
+      accuracy,
+      timestamp
+    ];
+
+    if (rowIndex > 0) {
+      sheet.getRange(rowIndex, 1, 1, 9).setValues([rowValues]);
+    } else {
+      sheet.appendRow(rowValues);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // 2. EXACT 60 PERIBAHASA DATA (DARJAH 3-4 & DARJAH 5-6)
+    // =========================================================================
+    const PERIBAHASA_LIST = [
+      // Darjah 3 & 4 (Items 1–30, Sectors 1–3)
+      { id: 1, level: 'Darjah 3 & 4', p: 'ambil berat', m: 'memberikan perhatian' },
+      { id: 2, level: 'Darjah 3 & 4', p: 'anak angkat', m: 'anak yang diambil dan dijadikan sebagai anak sendiri' },
+      { id: 3, level: 'Darjah 3 & 4', p: 'anak emas', m: 'orang yang sangat disayangi' },
+      { id: 4, level: 'Darjah 3 & 4', p: 'bawa nasib', m: 'mencari penghidupan di tempat lain' },
+      { id: 5, level: 'Darjah 3 & 4', p: 'berat sebelah', m: 'tidak adil' },
+      { id: 6, level: 'Darjah 3 & 4', p: 'besar hati', m: 'bangga atau gembira' },
+      { id: 7, level: 'Darjah 3 & 4', p: 'buah tangan', m: 'barang yang dibawa sebagai hadiah' },
+      { id: 8, level: 'Darjah 3 & 4', p: 'buruk siku', m: 'mengambil semula sesuatu yang pernah diberikan kepada seseorang' },
+      { id: 9, level: 'Darjah 3 & 4', p: 'cakar ayam', m: 'tulisan yang buruk dan sukar dibaca' },
+      { id: 10, level: 'Darjah 3 & 4', p: 'campur tangan', m: 'melibatkan diri dalam hal orang lain' },
+      { id: 11, level: 'Darjah 3 & 4', p: 'cari jalan', m: 'berusaha untuk mencapai sesuatu perkara' },
+      { id: 12, level: 'Darjah 3 & 4', p: 'fasih lidah', m: 'lancar berbicara dan betul sebutannya' },
+      { id: 13, level: 'Darjah 3 & 4', p: 'hidung tinggi', m: 'sombong' },
+      { id: 14, level: 'Darjah 3 & 4', p: 'jalan tengah', m: 'tidak berat sebelah atau tidak memihak kepada sesiapa' },
+      { id: 15, level: 'Darjah 3 & 4', p: 'kaki ayam', m: 'tidak memakai alas kaki atau kasut' },
+      { id: 16, level: 'Darjah 3 & 4', p: 'kaki bangku', m: 'tidak pandai bermain bola' },
+      { id: 17, level: 'Darjah 3 & 4', p: 'kecil hati', m: 'tersinggung' },
+      { id: 18, level: 'Darjah 3 & 4', p: 'keras kepala', m: 'degil' },
+      { id: 19, level: 'Darjah 3 & 4', p: 'lepas tangan', m: 'tidak masuk campur dalam sesuatu hal' },
+      { id: 20, level: 'Darjah 3 & 4', p: 'lurus akal', m: 'jujur' },
+      { id: 21, level: 'Darjah 3 & 4', p: 'manis mulut', m: 'bercakap dengan lemah-lembut' },
+      { id: 22, level: 'Darjah 3 & 4', p: 'mati akal', m: 'tidak tahu apa yang hendak dilakukan' },
+      { id: 23, level: 'Darjah 3 & 4', p: 'muka tembok', m: 'tidak tahu malu' },
+      { id: 24, level: 'Darjah 3 & 4', p: 'murah hati', m: 'suka memberikan bantuan' },
+      { id: 25, level: 'Darjah 3 & 4', p: 'rendah hati', m: 'tidak sombong' },
+      { id: 26, level: 'Darjah 3 & 4', p: 'ringan mulut', m: 'peramah/mudah menyatakan pendapat' },
+      { id: 27, level: 'Darjah 3 & 4', p: 'ringan tulang', m: 'rajin bekerja' },
+      { id: 28, level: 'Darjah 3 & 4', p: 'tajam akal', m: 'cepat menerima pelajaran' },
+      { id: 29, level: 'Darjah 3 & 4', p: 'tanda mata', m: 'hadiah yang diberikan sebagai kenang-kenangan' },
+      { id: 30, level: 'Darjah 3 & 4', p: 'otak udang', m: 'bodoh' },
+
+      // Darjah 5 & 6 (Items 31–60, Sectors 4–6)
+      { id: 31, level: 'Darjah 5 & 6', p: 'air dicencang tiada putus', m: 'perselisihan antara adik-beradik tidak akan berpanjangan / ikatan persaudaraan tidak boleh diputuskan' },
+      { id: 32, level: 'Darjah 5 & 6', p: 'bagai aur dengan tebing', m: 'saling membantu' },
+      { id: 33, level: 'Darjah 5 & 6', p: 'bagai dakwat dengan kertas', m: 'sesuai benar / tidak boleh berpisah' },
+      { id: 34, level: 'Darjah 5 & 6', p: 'bagai isi dengan kuku', m: 'sangat rapat' },
+      { id: 35, level: 'Darjah 5 & 6', p: 'bagai menghitung bulu kambing', m: 'usaha yang sia-sia' },
+      { id: 36, level: 'Darjah 5 & 6', p: 'bagai tikus membaiki labu', m: 'orang yang cuba membaiki sesuatu yang tidak diketahuinya, akhirnya barang yang dibaiki itu bertambah rosak' },
+      { id: 37, level: 'Darjah 5 & 6', p: 'baik budi', m: 'berperangai mulia dan berniat baik' },
+      { id: 38, level: 'Darjah 5 & 6', p: 'banting tulang', m: 'bekerja keras dengan bermati-matian' },
+      { id: 39, level: 'Darjah 5 & 6', p: 'berani mati', m: 'tidak berasa takut walaupun akan menghadapi bahaya' },
+      { id: 40, level: 'Darjah 5 & 6', p: 'buang yang keruh, ambil yang jernih', m: 'berdamai dan melupakan pertelingkahan' },
+      { id: 41, level: 'Darjah 5 & 6', p: 'cubit paha kanan, paha kiri terasa juga', m: 'apabila seseorang teraniaya, kaum keluarganya akan terasa' },
+      { id: 42, level: 'Darjah 5 & 6', p: 'diam-diam ubi', m: 'tidak banyak bercakap tetapi berfikir/banyak pengetahuan' },
+      { id: 43, level: 'Darjah 5 & 6', p: 'hendak seribu daya, tak hendak seribu dalih', m: 'kalau mahu, berusaha bersungguh-sungguh tetapi kalau tidak mahu, memberikan bermacam-macam alasan' },
+      { id: 44, level: 'Darjah 5 & 6', p: 'kata putus', m: 'ketentuan terakhir / keputusan rundingan' },
+      { id: 45, level: 'Darjah 5 & 6', p: 'langkah seribu', m: 'melarikan diri dengan sekuat-kuat hati kerana ketakutan' },
+      { id: 46, level: 'Darjah 5 & 6', p: 'lapang dada', m: 'berasa senang atau mempunyai perasaan yang sabar' },
+      { id: 47, level: 'Darjah 5 & 6', p: 'makan suap', m: 'menerima rasuah' },
+      { id: 48, level: 'Darjah 5 & 6', p: 'panjang akal', m: 'bijaksana' },
+      { id: 49, level: 'Darjah 5 & 6', p: 'perah otak', m: 'berfikir atau belajar bersungguh-sungguh' },
+      { id: 50, level: 'Darjah 5 & 6', p: 'putih hati', m: 'ikhlas' },
+      { id: 51, level: 'Darjah 5 & 6', p: 'seperti anjing dengan kucing', m: 'selalu bergaduh' },
+      { id: 52, level: 'Darjah 5 & 6', p: 'seperti garam jatuh di air', m: 'cepat meresap atau segera mengerti nasihat atau pelajaran' },
+      { id: 53, level: 'Darjah 5 & 6', p: 'seperti kacang lupakan kulit', m: 'orang yang melupakan budi baik serta pertolongan orang lain apabila telah hidup senang' },
+      { id: 54, level: 'Darjah 5 & 6', p: 'seperti katak di bawah tempurung', m: 'orang yang cetek ilmu pengetahuannya kerana tidak terdedah dengan isu semasa di sekelilingnya' },
+      { id: 55, level: 'Darjah 5 & 6', p: 'seperti langit dengan bumi', m: 'sangat berbeza' },
+      { id: 56, level: 'Darjah 5 & 6', p: 'seperti lipas kudung', m: 'cepat dan cekap' },
+      { id: 57, level: 'Darjah 5 & 6', p: 'tahan hati', m: 'tabah' },
+      { id: 58, level: 'Darjah 5 & 6', p: 'tangan kosong', m: 'datang tidak membawa apa-apa' },
+      { id: 59, level: 'Darjah 5 & 6', p: 'tangan terbuka', m: 'menerima kedatangan seseorang dengan gembira atau sukacita' },
+      { id: 60, level: 'Darjah 5 & 6', p: 'tulang belakang', m: 'sumber kekuatan / orang yang dianggap tempat berlindung dalam sesuatu kumpulan dan lain-lain' }
+    ];
+
+    // =========================================================================
+    // 3. CYBERPUNK SURVIVOR CLASSES & 6 SECTORS WITH ANIMATED CYBER-ZOMBIES
+    // =========================================================================
+    const AVATARS = [
+      { id: 'perisai', name: 'Perisai Siber', icon: '🛡️', desc: 'Pertahanan Teguh' },
+      { id: 'penggodam', name: 'Penggodam Pintar', icon: '⚡', desc: 'Penyahkod Pantas' },
+      { id: 'penembak', name: 'Penembak Laser', icon: '🎯', desc: 'Sasaran Tepat' },
+      { id: 'medik', name: 'Pakar Medik', icon: '🩺', desc: 'Pemulih Tenaga' }
+    ];
+
+    const SECTORS = [
+      {
+        id: 1, title: 'Zon 1: Lorong Pasar Neon', level: 'Darjah 3 & 4', zombie: 'Zombi Pengimbas (Scanner Drone-Z)',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_10px_rgba(255,42,133,0.7)]">
+          <ellipse cx="50" cy="48" rx="32" ry="24" fill="#1e293b" stroke="#00f5d4" stroke-width="3"/>
+          <path d="M22 44 Q50 32 78 44" stroke="#ff2a85" stroke-width="4" fill="none"/>
+          <circle cx="50" cy="48" r="12" fill="#0f172a" stroke="#ff2a85" stroke-width="2.5"/>
+          <circle cx="50" cy="48" r="5" fill="#ff2a85"/>
+          <path d="M30 72 L24 88 M50 72 L50 90 M70 72 L76 88" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="50" y1="24" x2="50" y2="10" stroke="#ffb703" stroke-width="3"/><circle cx="50" cy="9" r="3.5" fill="#ff2a85"/>
+        </svg>`
+      },
+      {
+        id: 2, title: 'Zon 2: Stesen Monorel Runtuh', level: 'Darjah 3 & 4', zombie: 'Zombi Siborg Besi (Mecha-Walker)',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_10px_rgba(255,42,133,0.7)]">
+          <rect x="24" y="22" width="52" height="54" rx="10" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+          <rect x="30" y="36" width="16" height="10" rx="2" fill="#ff2a85"/>
+          <rect x="54" y="36" width="16" height="10" rx="2" fill="#39ff14"/>
+          <path d="M32 60 L68 60 M38 55 L38 65 M46 55 L46 65 M54 55 L54 65 M62 55 L62 65" stroke="#00f5d4" stroke-width="2.5"/>
+          <rect x="14" y="38" width="8" height="24" rx="3" fill="#ff2a85"/><rect x="78" y="38" width="8" height="24" rx="3" fill="#ff2a85"/>
+        </svg>`
+      },
+      {
+        id: 3, title: 'Zon 3: Makmal Reaktor Toksik', level: 'Darjah 3 & 4', zombie: 'Zombi Mutan Hijau (Bio-Hazard X)',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_10px_rgba(57,255,20,0.7)]">
+          <circle cx="50" cy="52" r="28" fill="#14532d" stroke="#39ff14" stroke-width="3"/>
+          <circle cx="38" cy="44" r="7" fill="#fef08a"/><circle cx="38" cy="44" r="3" fill="#dc2626"/>
+          <circle cx="62" cy="46" r="5" fill="#39ff14"/>
+          <path d="M34 66 Q50 58 66 66" stroke="#39ff14" stroke-width="3.5" fill="none"/>
+          <path d="M42 65 Q44 76 46 65" fill="#39ff14"/>
+          <circle cx="32" cy="26" r="6" fill="#39ff14" opacity="0.8"/><circle cx="68" cy="24" r="5" fill="#39ff14" opacity="0.8"/>
+        </svg>`
+      },
+      {
+        id: 4, title: 'Zon 4: Menara Satelit Lama', level: 'Darjah 5 & 6', zombie: 'Zombi Penggodam (Cyber-Hacker)',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_10px_rgba(0,245,212,0.7)]">
+          <polygon points="50,16 82,42 74,80 26,80 18,42" fill="#1e1b4b" stroke="#00f5d4" stroke-width="3"/>
+          <rect x="28" y="42" width="44" height="12" rx="4" fill="#00f5d4"/>
+          <text x="50" y="51" font-size="9" font-weight="bold" fill="#090d16" text-anchor="middle">ERR_404</text>
+          <path d="M36 66 L44 62 L50 67 L56 62 L64 66" stroke="#ff2a85" stroke-width="3" fill="none"/>
+        </svg>`
+      },
+      {
+        id: 5, title: 'Zon 5: Jambatan Langit Terputus', level: 'Darjah 5 & 6', zombie: 'Zombi Pemburu Laju (Robo-Hound)',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_10px_rgba(255,183,3,0.7)]">
+          <polygon points="20,40 42,22 58,22 80,40 70,74 30,74" fill="#27272a" stroke="#ffb703" stroke-width="3"/>
+          <polygon points="24,36 16,14 36,26" fill="#ffb703"/><polygon points="76,36 84,14 64,26" fill="#ffb703"/>
+          <polygon points="32,44 45,48 34,52" fill="#ff2a85"/><polygon points="68,44 55,48 66,52" fill="#ff2a85"/>
+          <polygon points="38,64 42,74 46,64" fill="#fff"/><polygon points="54,64 58,74 62,64" fill="#fff"/>
+        </svg>`
+      },
+      {
+        id: 6, title: 'Zon 6: Pintu Kubu Selamat', level: 'Darjah 5 & 6 (Bos Akhir)', zombie: 'Ketua Zombi Omega (Cyber-Overlord)',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_14px_rgba(255,42,133,0.9)]">
+          <polygon points="22,30 12,10 38,22" fill="#ff2a85" stroke="#00f5d4" stroke-width="2"/>
+          <polygon points="78,30 88,10 62,22" fill="#ff2a85" stroke="#00f5d4" stroke-width="2"/>
+          <path d="M22 36 Q50 18 78 36 L74 78 Q50 90 26 78 Z" fill="#18181b" stroke="#ff2a85" stroke-width="3.5"/>
+          <circle cx="38" cy="46" r="6" fill="#ff2a85"/><circle cx="62" cy="46" r="6" fill="#00f5d4"/>
+          <path d="M34 66 L50 74 L66 66" stroke="#39ff14" stroke-width="3.5" fill="none"/>
+          <polygon points="40,68 43,76 46,69" fill="#fff"/><polygon points="54,69 57,76 60,68" fill="#fff"/>
+        </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZED CYBERPUNK SOUND EFFECTS (OFFLINE-READY)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(880, now);
+          o.frequency.exponentialRampToValueAtTime(440, now + 0.06);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.08);
+        } else if (type === 'correct') {
+          // Futuristic upward cyber chime
+          [587.33, 880, 1174.66].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.07);
+            g.gain.setValueAtTime(0.13, now + i * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.24);
+          });
+        } else if (type === 'wrong') {
+          // Shield hit + zombie growl/alarm
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(140, now);
+          o.frequency.exponentialRampToValueAtTime(52, now + 0.38);
+          g.gain.setValueAtTime(0.18, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.42);
+        } else if (type === 'dice') {
+          for (let i = 0; i < 6; i++) {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'square'; o.frequency.setValueAtTime(300 + Math.random() * 600, now + i * 0.055);
+            g.gain.setValueAtTime(0.07, now + i * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.05);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.055);
+          }
+        } else if (type === 'levelup') {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.1);
+            g.gain.setValueAtTime(0.15, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.38);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.4);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. GAME STATE, AUTO-SAVE (LOCALSTORAGE + GOOGLE APPS SCRIPT)
+    // =========================================================================
+    let gameState = {
+      name: '',
+      kelas: '',
+      avatar: 'perisai',
+      currentIndex: 0,
+      shields: 3,
+      score: 0,
+      streak: 0,
+      d20UsedInSector: false,
+      correctCount: 0,
+      answeredCount: 0,
+      completed: false
+    };
+
+    let selectedAvatarId = 'perisai';
+    let currentQuestionObj = null;
+    let questionAnswered = false;
+    let leaderboardDataCache = [];
+    let glossaryFilterLevel = 'all';
+    let pendingDeleteKey = null;
+
+    function normalizeKey(name) {
+      return name.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showToast(msg, icon = '⚡') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function getLocalPlayersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_PLAYERS) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalPlayersMap(map) {
+      localStorage.setItem(STORAGE_KEY_PLAYERS, JSON.stringify(map));
+    }
+
+    function updateSyncBadges(customHudText) {
+      const cfg = resolveGasConfig();
+      const isCloud = cfg.source !== 'none';
+      const hudBadge = document.getElementById('hud-sync-badge');
+      const loginBadge = document.getElementById('login-cloud-badge');
+
+      if (hudBadge) {
+        hudBadge.textContent = customHudText || (isCloud ? '☁️ Mod Awan Aktif' : '💾 Mod Tempatan');
+        hudBadge.className = isCloud
+          ? 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-emerald-300 font-bold'
+          : 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold';
+      }
+
+      if (loginBadge) {
+        if (isCloud) {
+          loginBadge.textContent = '☁️ Mod Awan Aktif (Google Sheets)';
+          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-950/90 border border-emerald-400/60 text-emerald-300 shadow-[0_0_12px_rgba(57,255,20,0.2)]';
+        } else {
+          loginBadge.textContent = '💾 Mod Tempatan (Peranti Ini)';
+          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 border border-slate-700 text-slate-300';
+        }
+      }
+    }
+
+    // Auto-save to localStorage AND Google Apps Script (POST text/plain to avoid CORS preflight)
+    async function saveProgress() {
+      if (!gameState.name) return;
+      const key = normalizeKey(gameState.name);
+      const accuracy = gameState.answeredCount > 0
+        ? Math.round((gameState.correctCount / gameState.answeredCount) * 100)
+        : 0;
+
+      const payload = {
+        name: gameState.name,
+        kelas: gameState.kelas,
+        avatar: gameState.avatar,
+        score: gameState.score,
+        currentIndex: gameState.currentIndex,
+        shields: gameState.shields,
+        streak: gameState.streak,
+        d20UsedInSector: gameState.d20UsedInSector,
+        correctCount: gameState.correctCount,
+        answeredCount: gameState.answeredCount,
+        accuracy: accuracy,
+        completed: gameState.completed,
+        updatedAt: Date.now()
+      };
+
+      const map = getLocalPlayersMap();
+      map[key] = payload;
+      saveLocalPlayersMap(map);
+
+      const gasUrl = getGasUrl();
+      if (!gasUrl) {
+        updateSyncBadges('💾 Mod Tempatan');
+        return;
+      }
+
+      updateSyncBadges('☁️ Menyegerak...');
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveScore', player: payload })
+        });
+        updateSyncBadges('☁️ Disimpan');
+      } catch (err) {
+        console.warn('Gagal menyegerak ke Google Sheets:', err);
+        updateSyncBadges('⚠️ Simpanan Tempatan');
+      }
+    }
+
+    // Fetch cloud leaderboard to support cross-device resume & live leaderboard
+    async function fetchCloudLeaderboard() {
+      const gasUrl = getGasUrl();
+      if (!gasUrl) return null;
+      try {
+        const res = await fetch(`${gasUrl}?action=leaderboard`);
+        const json = await res.json();
+        if (json && json.status === 'ok' && Array.isArray(json.leaderboard)) {
+          return json.leaderboard;
+        }
+      } catch (err) {
+        console.warn('Tidak dapat mencapai Google Sheets:', err);
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 6. QUESTION GENERATOR (ALTERNATING TEKA PERIBAHASA & TEKA MAKSUD)
+    // =========================================================================
+    function buildQuestion(index) {
+      const item = PERIBAHASA_LIST[index];
+      // Odd question numbers (1, 3, 5... -> index 0, 2, 4...) = TEKA PERIBAHASA
+      // Even question numbers (2, 4, 6... -> index 1, 3, 5...) = TEKA MAKSUD
+      const mode = index % 2 === 0 ? 'TEKA_PERIBAHASA' : 'TEKA_MAKSUD';
+
+      // 3 distractors randomly drawn from the SAME level pool (Darjah 3-4 or Darjah 5-6)
+      const sameLevelPool = PERIBAHASA_LIST.filter(x => x.level === item.level && x.id !== item.id);
+      const shuffledPool = [...sameLevelPool].sort(() => Math.random() - 0.5);
+      const distractors = shuffledPool.slice(0, 3);
+
+      const rawChoices = [item, ...distractors].sort(() => Math.random() - 0.5);
+      const correctIdx = rawChoices.findIndex(c => c.id === item.id);
+
+      return {
+        item,
+        mode,
+        options: rawChoices.map(c => mode === 'TEKA_PERIBAHASA' ? c.p : c.m),
+        answer: correctIdx
+      };
+    }
+
+    // =========================================================================
+    // 7. LOGIN, SAVED AGENTS & CROSS-DEVICE RESUME
+    // =========================================================================
+    function renderAvatars() {
+      const grid = document.getElementById('avatar-grid');
+      grid.innerHTML = '';
+      AVATARS.forEach(av => {
+        const isSel = av.id === selectedAvatarId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3 rounded-2xl border-2 text-center transition cursor-pointer ${
+          isSel
+            ? 'bg-cyan-500/20 border-cyan-400 shadow-[0_0_16px_rgba(0,245,212,0.3)] scale-[1.02]'
+            : 'bg-slate-950/75 border-slate-700 hover:border-cyan-500/50'
+        }`;
+        btn.innerHTML = `
+          <div class="text-3xl mb-1">${av.icon}</div>
+          <div class="font-extrabold text-xs sm:text-sm text-white">${av.name}</div>
+          <div class="text-[11px] text-cyan-300/80">${av.desc}</div>
+        `;
+        btn.addEventListener('click', () => {
+          playSound('click');
+          selectedAvatarId = av.id;
+          renderAvatars();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSavedPlayersList() {
+      const section = document.getElementById('saved-players-section');
+      const list = document.getElementById('saved-players-list');
+      const map = getLocalPlayersMap();
+      const entries = Object.entries(map).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+
+      if (entries.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      list.innerHTML = '';
+      entries.forEach(([key, p]) => {
+        const av = AVATARS.find(a => a.id === p.avatar) || AVATARS[0];
+        const qDisplay = p.completed ? '60/60 ✅' : `Soalan ${Math.min((p.currentIndex || 0) + 1, 60)}/60`;
+
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-xl bg-slate-950/90 border border-cyan-500/35 flex items-center justify-between gap-2';
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-2xl shrink-0">${av.icon}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-white text-xs sm:text-sm truncate">${escapeHtml(p.name)}</span>
+                ${p.kelas ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 font-bold">${escapeHtml(p.kelas)}</span>` : ''}
+              </div>
+              <div class="text-[11px] text-slate-400 font-semibold">
+                ${qDisplay} • <span class="text-amber-300 font-bold">${p.score || 0} 💎</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="btn-resume-item px-3 py-1.5 rounded-lg btn-cyan font-cyber font-bold text-[11px] cursor-pointer">
+              Sambung
+            </button>
+            <button type="button" class="btn-del-item px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-pink-900/70 border border-slate-700 text-slate-300 hover:text-pink-300 text-xs font-bold cursor-pointer" title="Padam">
+              ✕
+            </button>
+          </div>
+        `;
+
+        card.querySelector('.btn-resume-item').addEventListener('click', () => {
+          playSound('click');
+          loadPlayerIntoGame(p);
+        });
+
+        card.querySelector('.btn-del-item').addEventListener('click', () => {
+          pendingDeleteKey = key;
+          document.getElementById('del-confirm-text').textContent = `Padam rekod tempatan untuk Ejen "${p.name}"?`;
+          document.getElementById('modal-confirm-delete').classList.remove('hidden');
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    async function handleLoginSubmit() {
+      const nameInput = document.getElementById('player-name-input');
+      const classInput = document.getElementById('player-class-input');
+      const err = document.getElementById('login-error');
+      const name = nameInput.value.trim();
+      const kelas = classInput.value.trim();
+
+      if (!name) {
+        err.classList.remove('hidden');
+        nameInput.focus();
+        return;
+      }
+      err.classList.add('hidden');
+      playSound('click');
+
+      const key = normalizeKey(name);
+      const localMap = getLocalPlayersMap();
+      const localPlayer = localMap[key] || null;
+
+      const btn = document.getElementById('btn-start-check');
+      btn.disabled = true;
+      btn.textContent = '⏳ MENYEMAK PANGKALAN DATA...';
+
+      let cloudPlayer = null;
+      const cloudList = await fetchCloudLeaderboard();
+      if (cloudList) {
+        cloudPlayer = cloudList.find(p => normalizeKey(p.name || '') === key) || null;
+      }
+
+      btn.disabled = false;
+      btn.textContent = '⚡ MULA / SAMBUNG PELARIAN';
+
+      const localIdx = localPlayer ? Number(localPlayer.currentIndex || 0) : -1;
+      const cloudIdx = cloudPlayer ? Number(cloudPlayer.currentIndex || 0) : -1;
+
+      // Cross-device resume: if cloud has higher progress than local, restore cloud progress!
+      if (cloudPlayer && cloudIdx > localIdx) {
+        const restored = {
+          name: cloudPlayer.name || name,
+          kelas: kelas || cloudPlayer.kelas || '',
+          avatar: cloudPlayer.avatar || selectedAvatarId,
+          currentIndex: cloudIdx,
+          shields: 3,
+          score: Number(cloudPlayer.score || 0),
+          streak: 0,
+          d20UsedInSector: false,
+          correctCount: Number(cloudPlayer.correctCount || 0),
+          answeredCount: Number(cloudPlayer.answeredCount || 0),
+          completed: cloudIdx >= PERIBAHASA_LIST.length
+        };
+        showToast('Kemajuan awan dipulihkan!', '☁️');
+        loadPlayerIntoGame(restored);
+        saveProgress();
+      } else if (localPlayer) {
+        if (kelas) localPlayer.kelas = kelas;
+        showToast(`Selamat kembali, Ejen ${localPlayer.name}!`, '⚡');
+        loadPlayerIntoGame(localPlayer);
+      } else {
+        // Brand new player
+        const fresh = {
+          name,
+          kelas,
+          avatar: selectedAvatarId,
+          currentIndex: 0,
+          shields: 3,
+          score: 0,
+          streak: 0,
+          d20UsedInSector: false,
+          correctCount: 0,
+          answeredCount: 0,
+          completed: false
+        };
+        loadPlayerIntoGame(fresh);
+        saveProgress();
+      }
+    }
+
+    function loadPlayerIntoGame(p) {
+      gameState = {
+        name: p.name,
+        kelas: p.kelas || '',
+        avatar: p.avatar || 'perisai',
+        currentIndex: Number(p.currentIndex || 0),
+        shields: p.shields > 0 ? Number(p.shields) : 3,
+        score: Number(p.score || 0),
+        streak: Number(p.streak || 0),
+        d20UsedInSector: !!p.d20UsedInSector,
+        correctCount: Number(p.correctCount || 0),
+        answeredCount: Number(p.answeredCount || 0),
+        completed: !!p.completed || Number(p.currentIndex || 0) >= PERIBAHASA_LIST.length
+      };
+
+      if (gameState.completed) {
+        showVictoryScreen();
+      } else {
+        enterGameArena();
+      }
+    }
+
+    function enterGameArena() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('btn-map').classList.remove('hidden');
+      document.getElementById('btn-glossary').classList.remove('hidden');
+      document.getElementById('btn-logout').classList.remove('hidden');
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 8. CYBER CHASE ARENA & QUIZ GAMEPLAY
+    // =========================================================================
+    function renderHUD() {
+      const av = AVATARS.find(a => a.id === gameState.avatar) || AVATARS[0];
+      const sectorIdx = Math.min(Math.floor(gameState.currentIndex / 10), 5);
+      const sector = SECTORS[sectorIdx];
+
+      document.getElementById('hud-avatar').textContent = av.icon;
+      document.getElementById('arena-player-avatar').textContent = av.icon;
+      document.getElementById('hud-name').textContent = gameState.name;
+
+      const kelasEl = document.getElementById('hud-kelas');
+      if (gameState.kelas) {
+        kelasEl.textContent = gameState.kelas;
+        kelasEl.classList.remove('hidden');
+      } else {
+        kelasEl.classList.add('hidden');
+      }
+
+      document.getElementById('hud-sector-title').textContent = `${sector.title} (${sector.level})`;
+
+      // 3 Tenaga Perisai
+      let shieldsHtml = '';
+      for (let i = 0; i < 3; i++) {
+        shieldsHtml += i < gameState.shields ? '⚡' : '<span class="opacity-25 grayscale">⚡</span>';
+      }
+      document.getElementById('hud-shields').innerHTML = shieldsHtml;
+      document.getElementById('hud-score').textContent = gameState.score;
+
+      // D20 Button (once per sector)
+      const btnD20 = document.getElementById('btn-d20');
+      const d20Label = document.getElementById('d20-label');
+      if (!gameState.d20UsedInSector && !questionAnswered) {
+        btnD20.disabled = false;
+        btnD20.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-magenta font-cyber font-bold text-xs shadow-lg cursor-pointer';
+        d20Label.textContent = 'D20 (1x)';
+      } else {
+        btnD20.disabled = true;
+        btnD20.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-500 font-cyber font-bold text-xs cursor-not-allowed opacity-65';
+        d20Label.textContent = gameState.d20UsedInSector ? 'D20 Digunakan' : 'D20';
+      }
+
+      // Zombie & Player Positions along Chase Track
+      const stepInSector = gameState.currentIndex % 10;
+      const dangerStep = 3 - gameState.shields; // 0..3
+
+      // Player sprints forward from 36% up to 78% as stepInSector goes 0..9
+      const playerLeft = 36 + stepInSector * 4.5;
+      // Zombie chases behind: starts at 4%, moves closer with each lost shield, but stays behind player
+      const zombieLeft = Math.min(4 + dangerStep * 11 + stepInSector * 2.5, playerLeft - 11);
+
+      document.getElementById('zombie-name-label').textContent = sector.zombie;
+      document.getElementById('zombie-svg-wrap').innerHTML = sector.svg;
+      document.getElementById('player-container').style.left = `${playerLeft}%`;
+      document.getElementById('zombie-container').style.left = `${Math.max(3, zombieLeft)}%`;
+
+      // Security Nodes (0..10)
+      document.getElementById('question-counter-label').textContent = `SOALAN ${gameState.currentIndex + 1} / 60`;
+      document.getElementById('nodes-count-label').textContent = stepInSector;
+      document.getElementById('gate-lock-icon').textContent = stepInSector >= 9 ? '🔓' : '🔒';
+
+      const nodesBar = document.getElementById('nodes-bar');
+      nodesBar.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const div = document.createElement('div');
+        const isLit = i < stepInSector;
+        div.className = `w-6 h-6 sm:w-7 sm:h-7 rounded-lg border text-[11px] font-cyber font-extrabold flex items-center justify-center transition-all ${
+          isLit ? 'node-lit' : 'bg-slate-950 border-slate-700 text-slate-500'
+        }`;
+        div.textContent = isLit ? '✓' : (i + 1);
+        nodesBar.appendChild(div);
+      }
+
+      // Streak badge
+      const streakBadge = document.getElementById('q-streak-badge');
+      if (gameState.streak >= 2) {
+        streakBadge.textContent = `🔥 Kombo ${gameState.streak}x`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+    }
+
+    function renderCurrentQuestion() {
+      questionAnswered = false;
+      currentQuestionObj = buildQuestion(gameState.currentIndex);
+      renderHUD();
+
+      const { item, mode, options } = currentQuestionObj;
+      const typeBadge = document.getElementById('q-type-badge');
+      const promptLabel = document.getElementById('q-prompt-label');
+      const qText = document.getElementById('question-text');
+
+      document.getElementById('q-level-badge').textContent = item.level;
+
+      if (mode === 'TEKA_PERIBAHASA') {
+        typeBadge.textContent = `SOALAN #${item.id} • TEKA PERIBAHASA`;
+        promptLabel.textContent = '[TERMINAL DATA] Pilih peribahasa yang tepat bagi maksud ini:';
+        qText.textContent = `"${item.m}"`;
+      } else {
+        typeBadge.textContent = `SOALAN #${item.id} • TEKA MAKSUD`;
+        promptLabel.textContent = '[TERMINAL DATA] Pilih maksud yang tepat bagi peribahasa ini:';
+        qText.textContent = `"${item.p}"`;
+      }
+
+      document.getElementById('feedback-box').classList.add('hidden');
+
+      const optionsGrid = document.getElementById('options-grid');
+      optionsGrid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cyber-option w-full text-left p-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-lg bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center font-cyber font-extrabold text-cyan-300 text-xs">${letters[idx]}</span>
+          <span class="leading-snug">${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+
+      const { item, answer } = currentQuestionObj;
+      const isCorrect = selectedIdx === answer;
+      gameState.answeredCount += 1;
+
+      const buttons = document.querySelectorAll('#options-grid button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer');
+        if (idx === answer) btn.classList.add('correct-choice');
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong-choice');
+      });
+
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackMeaning = document.getElementById('feedback-meaning');
+      const zombieWrap = document.getElementById('zombie-svg-wrap');
+      const arenaBox = document.getElementById('arena-box');
+
+      feedbackBox.classList.remove(
+        'hidden',
+        'bg-emerald-950/90', 'border-emerald-400', 'text-emerald-100',
+        'bg-pink-950/90', 'border-pink-500', 'text-pink-100'
+      );
+
+      if (isCorrect) {
+        playSound('correct');
+        gameState.correctCount += 1;
+        gameState.streak += 1;
+        // +10 base points + streak bonus (+2 per streak, max +10)
+        const streakBonus = Math.min((gameState.streak - 1) * 2, 10);
+        const earned = 10 + streakBonus;
+        gameState.score += earned;
+
+        zombieWrap.classList.remove('animate-stun');
+        void zombieWrap.offsetWidth;
+        zombieWrap.classList.add('animate-stun');
+
+        feedbackBox.classList.add('bg-emerald-950/90', 'border-emerald-400', 'text-emerald-100');
+        feedbackTitle.textContent = `✅ KOD DITERIMA! Ejen memecut ke hadapan! (+${earned} Markah 💎)`;
+        feedbackMeaning.innerHTML = `<strong class="text-cyan-300">${escapeHtml(item.p)}</strong> bermaksud: <em>${escapeHtml(item.m)}</em>`;
+      } else {
+        playSound('wrong');
+        gameState.streak = 0;
+        gameState.shields = Math.max(0, gameState.shields - 1);
+
+        zombieWrap.classList.remove('animate-lunge');
+        arenaBox.classList.remove('alert-flash');
+        void zombieWrap.offsetWidth;
+        zombieWrap.classList.add('animate-lunge');
+        arenaBox.classList.add('alert-flash');
+
+        feedbackBox.classList.add('bg-pink-950/90', 'border-pink-500', 'text-pink-100');
+        feedbackTitle.textContent = '⚠️ AMARAN! Zombi Siber semakin hampir! (-1 ⚡ Perisai)';
+        feedbackMeaning.innerHTML = `Jawapan tepat: <strong class="text-cyan-300">${escapeHtml(item.p)}</strong> — <em>${escapeHtml(item.m)}</em>`;
+      }
+
+      renderHUD();
+      saveProgress();
+
+      if (gameState.shields <= 0) {
+        setTimeout(() => {
+          document.getElementById('modal-caught').classList.remove('hidden');
+        }, 650);
+      }
+    }
+
+    function advanceToNextQuestion() {
+      playSound('click');
+      const prevSector = Math.floor(gameState.currentIndex / 10);
+      gameState.currentIndex += 1;
+
+      if (gameState.currentIndex >= PERIBAHASA_LIST.length) {
+        gameState.completed = true;
+        gameState.score += 50;
+        saveProgress();
+        playSound('levelup');
+        showVictoryScreen();
+        return;
+      }
+
+      const nextSector = Math.floor(gameState.currentIndex / 10);
+      if (nextSector > prevSector) {
+        gameState.score += 25;
+        gameState.shields = 3;
+        gameState.d20UsedInSector = false;
+        saveProgress();
+        playSound('levelup');
+
+        const cleared = SECTORS[prevSector];
+        const upcoming = SECTORS[nextSector];
+        document.getElementById('sc-title').textContent = `${cleared.title} Berjaya Dilepasi!`;
+        document.getElementById('sc-desc').textContent = `Anda berjaya meloloskan diri daripada ${cleared.zombie}! Seterusnya: ${upcoming.title}.`;
+        document.getElementById('modal-sector-clear').classList.remove('hidden');
+      } else {
+        saveProgress();
+        renderCurrentQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 9. PENYAHKOD KUANTUM D20 (USABLE ONCE PER SECTOR)
+    // Roll 15–20: "GODAM KRITIKAL!" -> Eliminates 2 wrong options AND restores +1 Tenaga Perisai (up to 3)!
+    // Roll 8–14:  "PENYAHKODAN BERJAYA!" -> Eliminates 2 wrong options!
+    // Roll 2–7:   "ISYARAT LEMAH!" -> Eliminates 1 wrong option!
+    // Roll 1:     "GANGGUAN SISTEM!" -> No options removed, encouraging message.
+    // =========================================================================
+    function rollQuantumD20() {
+      if (gameState.d20UsedInSector || questionAnswered) return;
+      playSound('dice');
+      gameState.d20UsedInSector = true;
+
+      const roll = Math.floor(Math.random() * 20) + 1;
+      const title = document.getElementById('d20-result-title');
+      const desc = document.getElementById('d20-result-desc');
+
+      const eliminateWrongOptions = (count) => {
+        const wrongIndices = [0, 1, 2, 3].filter(i => i !== currentQuestionObj.answer);
+        wrongIndices.sort(() => Math.random() - 0.5);
+        const toHide = wrongIndices.slice(0, count);
+        document.querySelectorAll('#options-grid button').forEach((btn, idx) => {
+          if (toHide.includes(idx)) {
+            btn.disabled = true;
+            btn.classList.add('opacity-25', 'line-through');
+          }
+        });
+      };
+
+      if (roll >= 15) {
+        eliminateWrongOptions(2);
+        gameState.shields = Math.min(3, gameState.shields + 1);
+        title.textContent = `D20: ${roll} — GODAM KRITIKAL! 🌟`;
+        desc.textContent = '2 pilihan salah telah dinyahkan DAN Tenaga Perisai dipulihkan +1 (maks 3 ⚡)!';
+      } else if (roll >= 8) {
+        eliminateWrongOptions(2);
+        title.textContent = `D20: ${roll} — PENYAHKODAN BERJAYA! ⚡`;
+        desc.textContent = 'Sistem penyahkod berjaya menyingkirkan 2 pilihan jawapan yang salah!';
+      } else if (roll >= 2) {
+        eliminateWrongOptions(1);
+        title.textContent = `D20: ${roll} — ISYARAT LEMAH! 📡`;
+        desc.textContent = 'Isyarat separa diterima—1 pilihan jawapan yang salah telah disingkirkan!';
+      } else {
+        title.textContent = `D20: 1 — GANGGUAN SISTEM! ⚠️`;
+        desc.textContent = 'Tiada pilihan dinyahkan kali ini. Teruskan fokus, Ejen—anda pasti boleh menjawabnya!';
+      }
+
+      renderHUD();
+      saveProgress();
+
+      const modal = document.getElementById('modal-d20');
+      const die = document.getElementById('d20-modal-die');
+      modal.classList.remove('hidden');
+      die.classList.remove('animate-die');
+      void die.offsetWidth;
+      die.classList.add('animate-die');
+    }
+
+    // =========================================================================
+    // 10. PAPAN PENDAHULU (CLASS LEADERBOARD MODAL)
+    // =========================================================================
+    async function openLeaderboardModal() {
+      playSound('click');
+      document.getElementById('modal-leaderboard').classList.remove('hidden');
+      await fetchAndRenderLeaderboard();
+    }
+
+    async function fetchAndRenderLeaderboard() {
+      const container = document.getElementById('lb-container');
+      const statusText = document.getElementById('lb-status-text');
+
+      container.innerHTML = '<p class="text-center text-cyan-300 py-8 text-sm font-bold animate-pulse">⏳ Memuatkan Papan Pendahulu...</p>';
+
+      const localList = Object.values(getLocalPlayersMap());
+      const cloudList = await fetchCloudLeaderboard();
+
+      let mergedList = [];
+      let isCloud = false;
+
+      if (cloudList) {
+        isCloud = true;
+        // Merge cloud list with any unsynced local records (taking higher progress/score per player)
+        const byKey = new Map();
+        cloudList.forEach(p => {
+          const k = normalizeKey(p.name || '');
+          if (k) byKey.set(k, p);
+        });
+        localList.forEach(lp => {
+          const k = normalizeKey(lp.name || '');
+          if (!k) return;
+          const existing = byKey.get(k);
+          if (!existing || (lp.score || 0) > (existing.score || 0) || (lp.currentIndex || 0) > (existing.currentIndex || 0)) {
+            byKey.set(k, lp);
+          }
+        });
+        mergedList = Array.from(byKey.values());
+      } else {
+        mergedList = localList;
+      }
+
+      mergedList.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.currentIndex || 0) - (a.currentIndex || 0));
+      leaderboardDataCache = mergedList;
+
+      statusText.innerHTML = isCloud
+        ? '<span class="text-emerald-400">☁️ Data Langsung Google Sheets (Merentas Peranti)</span>'
+        : '<span class="text-amber-300">💾 Mod Tempatan (Peranti Ini) — Sambungkan Google Sheets di Tetapan Guru</span>';
+
+      // Populate class filter dropdown
+      const filterSelect = document.getElementById('lb-class-filter');
+      const prevVal = filterSelect.value;
+      const classes = [...new Set(mergedList.map(p => (p.kelas || '').trim()).filter(Boolean))].sort();
+      filterSelect.innerHTML = '<option value="ALL">Semua Kelas</option>';
+      classes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        filterSelect.appendChild(opt);
+      });
+      if (classes.includes(prevVal)) filterSelect.value = prevVal;
+
+      renderLeaderboardRows();
+    }
+
+    function renderLeaderboardRows() {
+      const container = document.getElementById('lb-container');
+      const selectedClass = document.getElementById('lb-class-filter').value;
+      const filtered = selectedClass === 'ALL'
+        ? leaderboardDataCache
+        : leaderboardDataCache.filter(p => (p.kelas || '').trim() === selectedClass);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center text-slate-400 py-8 text-sm">Belum ada rekod ejen. Jadilah yang pertama melarikan diri!</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      const currentKey = gameState.name ? normalizeKey(gameState.name) : '';
+
+      filtered.forEach((p, idx) => {
+        const rank = idx + 1;
+        const av = AVATARS.find(a => a.id === p.avatar) || AVATARS[0];
+        const isMe = currentKey && normalizeKey(p.name || '') === currentKey;
+        const answered = Number(p.answeredCount || 0);
+        const correct = Number(p.correctCount || 0);
+        const acc = p.accuracy !== undefined && answered > 0
+          ? Number(p.accuracy)
+          : (answered > 0 ? Math.round((correct / answered) * 100) : 0);
+
+        const progressNum = p.completed || Number(p.currentIndex || 0) >= 60 ? 60 : Math.min(Number(p.currentIndex || 0), 60);
+        const pct = Math.round((progressNum / 60) * 100);
+
+        let rankBadge = `<span class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-cyber font-bold text-xs flex items-center justify-center">#${rank}</span>`;
+        let rowStyle = 'border-slate-700/80 bg-slate-950/75';
+        if (rank === 1) {
+          rankBadge = `<span class="text-2xl">🥇</span>`;
+          rowStyle = 'border-amber-400/80 bg-amber-950/30 shadow-[0_0_15px_rgba(255,183,3,0.15)]';
+        } else if (rank === 2) {
+          rankBadge = `<span class="text-2xl">🥈</span>`;
+          rowStyle = 'border-slate-300/60 bg-slate-900/60';
+        } else if (rank === 3) {
+          rankBadge = `<span class="text-2xl">🥉</span>`;
+          rowStyle = 'border-orange-500/60 bg-orange-950/25';
+        }
+        if (isMe) {
+          rowStyle = 'border-cyan-400 bg-cyan-950/40 ring-1 ring-cyan-400/60';
+        }
+
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-2xl border-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 ${rowStyle}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-9 flex justify-center shrink-0">${rankBadge}</div>
+            <div class="text-2xl shrink-0">${av.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-white text-sm sm:text-base truncate">${escapeHtml(p.name)}</span>
+                ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400 text-slate-950 font-cyber font-extrabold">ANDA</span>' : ''}
+                ${p.kelas ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 font-bold">${escapeHtml(p.kelas)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <div class="w-24 sm:w-32 h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400" style="width:${pct}%"></div>
+                </div>
+                <span class="text-[11px] font-bold ${progressNum >= 60 ? 'text-emerald-400' : 'text-slate-400'}">
+                  ${progressNum >= 60 ? 'Selamat ✅' : `${progressNum}/60`}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 shrink-0 ml-auto">
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400 font-bold uppercase">Ketepatan</div>
+              <div class="text-xs sm:text-sm font-extrabold text-emerald-300">${acc}%</div>
+            </div>
+            <div class="text-right min-w-[70px]">
+              <div class="text-[10px] text-slate-400 font-bold uppercase">Markah</div>
+              <div class="font-cyber text-base sm:text-lg font-black text-amber-400">${p.score || 0} 💎</div>
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 11. CITY SECTOR MAP, ARKIB PERIBAHASA & VICTORY CERTIFICATE
+    // =========================================================================
+    function openMapModal() {
+      playSound('click');
+      const grid = document.getElementById('map-grid');
+      grid.innerHTML = '';
+      const currentSectorIdx = Math.min(Math.floor(gameState.currentIndex / 10), 5);
+
+      SECTORS.forEach((sec, idx) => {
+        const isCleared = gameState.completed || idx < currentSectorIdx;
+        const isCurrent = !gameState.completed && idx === currentSectorIdx;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border-2 flex items-center gap-3 ${
+          isCleared
+            ? 'bg-emerald-950/60 border-emerald-400/60'
+            : isCurrent
+              ? 'bg-cyan-950/60 border-cyan-400 shadow-[0_0_15px_rgba(0,245,212,0.2)]'
+              : 'bg-slate-950/70 border-slate-800 opacity-60'
+        }`;
+        card.innerHTML = `
+          <div class="w-12 h-12 shrink-0">${sec.svg}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-sm text-white truncate">${sec.title}</span>
+              <span>${isCleared ? '✅' : isCurrent ? '⚡' : '🔒'}</span>
+            </div>
+            <div class="text-xs text-pink-300 font-bold truncate">${sec.zombie}</div>
+            <div class="text-[11px] text-slate-400">${sec.level} • Soalan ${idx * 10 + 1}–${(idx + 1) * 10}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById('modal-map').classList.remove('hidden');
+    }
+
+    function renderGlossaryList() {
+      const list = document.getElementById('glossary-list');
+      const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+
+      const filtered = PERIBAHASA_LIST.filter(item => {
+        const matchLvl = glossaryFilterLevel === 'all' || item.level === glossaryFilterLevel;
+        const matchQ = !q || item.p.toLowerCase().includes(q) || item.m.toLowerCase().includes(q);
+        return matchLvl && matchQ;
+      });
+
+      list.innerHTML = '';
+      if (filtered.length === 0) {
+        list.innerHTML = '<p class="text-slate-400 text-sm text-center py-6">Tiada rekod peribahasa sepadan.</p>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-xl bg-slate-950/90 border border-emerald-500/30';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-cyan-300 text-sm sm:text-base">${item.id}. ${escapeHtml(item.p)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-pink-300 font-bold">${item.level}</span>
+          </div>
+          <p class="text-slate-300 text-xs sm:text-sm">${escapeHtml(item.m)}</p>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function showVictoryScreen() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-victory').classList.remove('hidden');
+      document.getElementById('btn-map').classList.remove('hidden');
+      document.getElementById('btn-glossary').classList.remove('hidden');
+      document.getElementById('btn-logout').classList.remove('hidden');
+
+      const acc = gameState.answeredCount > 0 ? Math.round((gameState.correctCount / gameState.answeredCount) * 100) : 100;
+      const av = AVATARS.find(a => a.id === gameState.avatar) || AVATARS[0];
+
+      let rankTitle = 'Penyelamat Kota Neon';
+      if (acc >= 90) rankTitle = 'Komander Siber Legenda';
+      else if (acc >= 75) rankTitle = 'Kapten Penyahkod Elit';
+
+      document.getElementById('vic-accuracy').textContent = `${acc}%`;
+      document.getElementById('vic-score').textContent = `${gameState.score} 💎`;
+      document.getElementById('vic-correct').textContent = `${gameState.correctCount}/60`;
+
+      document.getElementById('cert-name').textContent = gameState.name + (gameState.kelas ? ` (${gameState.kelas})` : '');
+      document.getElementById('cert-rank').textContent = `Pangkat: ${rankTitle}`;
+      document.getElementById('cert-class').textContent = `Kelas Pejuang: ${av.icon} ${av.name}`;
+      document.getElementById('cert-stats').textContent = `Markah: ${gameState.score} | Ketepatan: ${acc}%`;
+      document.getElementById('cert-date').textContent = `Tarikh: ${new Date().toLocaleDateString('ms-SG')}`;
+    }
+
+    function returnToLogin() {
+      playSound('click');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('btn-map').classList.add('hidden');
+      document.getElementById('btn-glossary').classList.add('hidden');
+      document.getElementById('btn-logout').classList.add('hidden');
+      document.getElementById('player-name-input').value = '';
+      renderSavedPlayersList();
+      updateSyncBadges();
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, '📋');
+      } catch {
+        showToast('Sila salin teks secara manual.', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    });
+
+    document.getElementById('btn-start-check').addEventListener('click', handleLoginSubmit);
+    document.getElementById('player-name-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleLoginSubmit();
+    });
+
+    document.getElementById('btn-next-question').addEventListener('click', advanceToNextQuestion);
+    document.getElementById('btn-d20').addEventListener('click', rollQuantumD20);
+    document.getElementById('btn-close-d20').addEventListener('click', () => {
+      playSound('click');
+      document.getElementById('modal-d20').classList.add('hidden');
+    });
+
+    // Retry ONLY current 10-question sector when caught by Cyber-Zombie
+    document.getElementById('btn-retry-sector').addEventListener('click', () => {
+      playSound('click');
+      const sectorStartIdx = Math.floor(gameState.currentIndex / 10) * 10;
+      gameState.currentIndex = sectorStartIdx;
+      gameState.shields = 3;
+      gameState.d20UsedInSector = false;
+      saveProgress();
+      document.getElementById('modal-caught').classList.add('hidden');
+      renderCurrentQuestion();
+    });
+
+    document.getElementById('btn-next-sector').addEventListener('click', () => {
+      playSound('click');
+      document.getElementById('modal-sector-clear').classList.add('hidden');
+      renderCurrentQuestion();
+    });
+
+    // City Sector Map
+    document.getElementById('btn-map').addEventListener('click', openMapModal);
+    document.getElementById('btn-close-map').addEventListener('click', () => document.getElementById('modal-map').classList.add('hidden'));
+
+    // Arkib Peribahasa
+    document.getElementById('btn-glossary').addEventListener('click', () => {
+      playSound('click');
+      renderGlossaryList();
+      document.getElementById('modal-glossary').classList.remove('hidden');
+    });
+    document.getElementById('btn-vic-glossary').addEventListener('click', () => {
+      playSound('click');
+      renderGlossaryList();
+      document.getElementById('modal-glossary').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-glossary').addEventListener('click', () => document.getElementById('modal-glossary').classList.add('hidden'));
+    document.getElementById('glossary-search').addEventListener('input', renderGlossaryList);
+
+    document.querySelectorAll('.g-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        playSound('click');
+        glossaryFilterLevel = tab.dataset.filter;
+        document.querySelectorAll('.g-tab').forEach(t => {
+          t.className = 'g-tab px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer';
+        });
+        tab.className = 'g-tab px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-bold cursor-pointer';
+        renderGlossaryList();
+      });
+    });
+
+    // Leaderboard
+    document.getElementById('btn-leaderboard-top').addEventListener('click', openLeaderboardModal);
+    document.getElementById('btn-login-leaderboard').addEventListener('click', openLeaderboardModal);
+    document.getElementById('btn-vic-leaderboard').addEventListener('click', openLeaderboardModal);
+    document.getElementById('btn-close-lb').addEventListener('click', () => document.getElementById('modal-leaderboard').classList.add('hidden'));
+    document.getElementById('btn-refresh-lb').addEventListener('click', () => {
+      playSound('click');
+      fetchAndRenderLeaderboard();
+    });
+    document.getElementById('lb-class-filter').addEventListener('change', renderLeaderboardRows);
+
+    // Teacher Settings Modal
+    function refreshTeacherModalStatus() {
+      const cfg = resolveGasConfig();
+      const el = document.getElementById('teacher-conn-source');
+      el.textContent = cfg.label;
+      el.className = cfg.source !== 'none'
+        ? 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-950 border border-emerald-400/50 text-emerald-300'
+        : 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-800 text-cyan-300';
+    }
+
+    document.getElementById('btn-teacher-setup').addEventListener('click', () => {
+      playSound('click');
+      document.getElementById('gas-url-input').value = getGasUrl();
+      document.getElementById('codegs-textarea').value = CODE_GS_TEMPLATE;
+      document.getElementById('gas-test-result').classList.add('hidden');
+      refreshTeacherModalStatus();
+      document.getElementById('modal-teacher').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-teacher').addEventListener('click', () => document.getElementById('modal-teacher').classList.add('hidden'));
+
+    document.getElementById('btn-save-test-gas').addEventListener('click', async () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      const resEl = document.getElementById('gas-test-result');
+      localStorage.setItem(STORAGE_KEY_GAS_URL, val);
+      updateSyncBadges();
+      refreshTeacherModalStatus();
+
+      resEl.classList.remove('hidden');
+      if (!val) {
+        resEl.className = 'text-xs font-bold text-amber-300 mt-1';
+        resEl.textContent = '💾 URL dikosongkan. Permainan beroperasi dalam Mod Tempatan.';
+        return;
+      }
+      if (!val.startsWith('https://script.google.com')) {
+        resEl.className = 'text-xs font-bold text-pink-400 mt-1';
+        resEl.textContent = '❌ URL tidak sah. Pastikan ia bermula dengan https://script.google.com/macros/s/...';
+        return;
+      }
+
+      resEl.className = 'text-xs font-bold text-cyan-300 mt-1';
+      resEl.textContent = '⏳ Menyimpan & menguji sambungan ke Google Sheets...';
+      try {
+        const res = await fetch(`${val}?action=leaderboard`);
+        const json = await res.json();
+        if (json && json.status === 'ok') {
+          playSound('correct');
+          resEl.className = 'text-xs font-bold text-emerald-400 mt-1';
+          resEl.textContent = `✅ Disimpan & Sambungan Berjaya! (${json.leaderboard.length} rekod ditemui)`;
+        } else {
+          throw new Error('Respon tidak sah');
+        }
+      } catch (err) {
+        playSound('wrong');
+        resEl.className = 'text-xs font-bold text-pink-400 mt-1';
+        resEl.textContent = '❌ Sambungan gagal. Pastikan Web App ditetapkan kepada "Anyone".';
+      }
+    });
+
+    document.getElementById('btn-copy-share-link').addEventListener('click', () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      if (!val) {
+        showToast('Sila masukkan URL Google Apps Script dahulu.', '⚠️');
+        return;
+      }
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?api=${encodeURIComponent(val)}`;
+      copyTextFallback(shareUrl, 'Pautan murid (?api=...) disalin!');
+    });
+
+    document.getElementById('btn-copy-codegs').addEventListener('click', () => {
+      copyTextFallback(CODE_GS_TEMPLATE, 'Kod Code.gs telah disalin!');
+    });
+
+    // Delete Local Profile Confirmation
+    document.getElementById('btn-cancel-del').addEventListener('click', () => {
+      pendingDeleteKey = null;
+      document.getElementById('modal-confirm-delete').classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-del').addEventListener('click', () => {
+      if (pendingDeleteKey) {
+        const map = getLocalPlayersMap();
+        delete map[pendingDeleteKey];
+        saveLocalPlayersMap(map);
+        renderSavedPlayersList();
+        showToast('Rekod ejen tempatan dipadam.', '🗑️');
+      }
+      pendingDeleteKey = null;
+      document.getElementById('modal-confirm-delete').classList.add('hidden');
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', returnToLogin);
+    document.getElementById('btn-print-cert').addEventListener('click', () => window.print());
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      playSound('click');
+      const fresh = {
+        name: gameState.name,
+        kelas: gameState.kelas,
+        avatar: gameState.avatar,
+        currentIndex: 0,
+        shields: 3,
+        score: 0,
+        streak: 0,
+        d20UsedInSector: false,
+        correctCount: 0,
+        answeredCount: 0,
+        completed: false
+      };
+      loadPlayerIntoGame(fresh);
+      saveProgress();
+    });
+
+    // Boot on Window Load
+    window.onload = function () {
+      renderAvatars();
+      renderSavedPlayersList();
+      updateSyncBadges();
+    };
+  </script>
+</body>
+</html>
